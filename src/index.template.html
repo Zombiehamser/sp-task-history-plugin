@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { margin: 0; padding: 8px; font: 14px/1.5 system-ui, sans-serif; color: var(--text-color, #222); background: var(--bg, #fff); }
+    p { margin: 4px 0 8px; overflow-wrap: anywhere; }
+    time, #boundary, #status { color: var(--text-color-muted, #666); font-size: 12px; }
+    #error { border-inline-start: 3px solid var(--color-warning, #9c5600); padding-inline-start: 8px; }
+    #error:empty { display: none; }
+    ol { margin: 8px 0; padding: 0; list-style: none; }
+    li { display: flex; align-items: baseline; gap: 5px; padding: 4px 0; border-bottom: 1px solid var(--divider-color, #ddd); }
+    li > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    li > time { margin-inline-start: auto; white-space: nowrap; }
+    button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--divider-color, #aaa); border-radius: 4px; padding: 6px 10px; margin: 0 8px 8px 0; cursor: pointer; }
+    [hidden] { display: none !important; }
+    button:disabled { opacity: .55; cursor: wait; }
+    button:focus-visible { outline: 2px solid var(--c-primary, #2467c9); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <p id="created">Created: Loading…</p>
+  <p id="boundary"></p>
+  <p id="error" role="alert"></p>
+  <p id="status" role="status"></p>
+  <p id="empty" hidden>No changes recorded yet.</p>
+  <ol id="events" aria-label="Task changes"></ol>
+  <button id="more" type="button" hidden>Show more</button>
+  <button id="retry" type="button" hidden>Retry</button>
+  <script>{{STRINGS_SCRIPT}}</script>
+  <script>{{FORMAT_SCRIPT}}</script>
+  <script>{{RECORD_SCRIPT}}</script>
+  <script>{{VIEW_SCRIPT}}</script>
+</body>
+</html>

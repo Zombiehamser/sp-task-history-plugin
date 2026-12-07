@@ -1,0 +1,14 @@
+{
+  "name": "superproductivity-task-history",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "build": "python3 scripts/build.py",
+    "pretest:browser": "python3 scripts/build.py --test-control",
+    "test:browser": "playwright test --config playwright.config.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}
