@@ -69,9 +69,8 @@ async function openHistoryConfig(page, card) {
   return dialog;
 }
 
-async function saveHistoryConfig(page, dialog, direction) {
-  await dialog.getByRole('combobox', { name: 'Event order' }).click();
-  await page.getByRole('option', { name: direction }).click();
+async function saveHistoryConfig(dialog, direction) {
+  await dialog.getByRole('combobox', { name: 'Event order' }).selectOption({ label: direction });
   await dialog.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(dialog).toBeHidden();
 }
@@ -124,7 +123,7 @@ test('records only enabled fields and expands an automatically updating task det
     await expect(checkbox).not.toBeChecked();
     await checkbox.check();
   }
-  await saveHistoryConfig(page, dialog, 'Oldest first');
+  await saveHistoryConfig(dialog, 'Oldest first');
   await page.goto('/#/project/INBOX_PROJECT/tasks');
   await toggleDetails(page, id);
   await expect(historyHeader(page)).toHaveAttribute('aria-expanded', 'false');
@@ -178,11 +177,19 @@ test('records only enabled fields and expands an automatically updating task det
   await expect(rows.filter({ hasText: 'Deadline' })).toHaveCount(2);
   await expect(rows.last()).toContainText('04 Jan 2030 → Not set');
   const languageConfig = await openHistoryConfig(page, card);
-  const language = languageConfig.getByRole('combobox', { name: 'Language / Язык' });
-  await expect(language).toHaveText('English');
-  await language.click();
-  await page.getByRole('option', { name: 'Русский', exact: true }).click();
-  await languageConfig.getByRole('button', { name: 'Save', exact: true }).click();
+  const language = languageConfig.locator('select[name="language"]');
+  await expect(language).toHaveValue('en');
+  await language.selectOption('ru');
+  await expect(languageConfig).toHaveAttribute('lang', 'ru');
+  await expect(languageConfig.getByRole('heading', { name: 'Настройки Task History' })).toBeVisible();
+  await expect(languageConfig.getByRole('checkbox', { name: 'Записывать изменения названия' })).toBeChecked();
+  await expect(languageConfig.getByRole('combobox', { name: 'Порядок событий' })).toHaveValue('oldest');
+  await expect(languageConfig.getByRole('option', { name: 'Сначала старые' })).toBeAttached();
+  await expect(languageConfig.getByText('Previous and new note text', { exact: false })).toHaveCount(0);
+  if (process.env.SP_HISTORY_SETTINGS_SCREENSHOT) {
+    await languageConfig.screenshot({ path: process.env.SP_HISTORY_SETTINGS_SCREENSHOT });
+  }
+  await languageConfig.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(languageConfig).toBeHidden();
   await page.goto('/#/project/INBOX_PROJECT/tasks');
   if (!(await historyHeader(page).isVisible())) await toggleDetails(page, id);
@@ -201,6 +208,14 @@ test('records only enabled fields and expands an automatically updating task det
   await openTask(page, id);
   await expect(historyHeader(page)).toHaveText(/История изменений/);
   await expect(rows).toHaveCount(7);
+  const russianConfig = await openHistoryConfig(page, card);
+  await expect(russianConfig.getByRole('combobox', { name: 'Язык' })).toHaveValue('ru');
+  await russianConfig.getByRole('combobox', { name: 'Язык' }).selectOption('en');
+  await expect(russianConfig.getByRole('heading', { name: 'Task History settings' })).toBeVisible();
+  await russianConfig.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(russianConfig).toBeHidden();
+  const reopened = await openHistoryConfig(page, card);
+  await expect(reopened.getByRole('combobox', { name: 'Язык' })).toHaveValue('ru');
   expect(errors).toEqual([]);
 });
 

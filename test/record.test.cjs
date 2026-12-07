@@ -6,7 +6,7 @@ const { webcrypto } = require('node:crypto');
 const { join } = require('node:path');
 
 const strings = { en: require('../src/i18n/en.json'), ru: require('../src/i18n/ru.json') };
-const source = ['record.js', 'plugin.js']
+const source = ['record.js', 'settings.js', 'plugin.js']
   .map((name) => readFileSync(join(__dirname, '../src', name), 'utf8')).join('\n');
 const record = require('../src/record.js');
 const base = {
@@ -25,6 +25,7 @@ const start = (store, initialTask, config = { recordPriority: true }) => {
     PluginAPI: {
       Hooks: { TASK_CREATED: 'created', TASK_UPDATE: 'update', TASK_DELETE: 'delete', DATA_CHANGED: 'changed', PERSISTED_DATA_CHANGED: 'persisted', ACTION: 'action' },
       registerTaskDetailBlock: ({ label }) => labels.push(label),
+      registerConfigHandler: () => {},
       listSyncedDataKeys: async () => [...store.keys()],
       registerHook: (hook, handler) => handlers.set(hook, handler),
       getTasks: async () => [task],

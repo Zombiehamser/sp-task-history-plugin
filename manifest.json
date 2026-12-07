@@ -2,7 +2,7 @@
   "id": "task-history",
   "name": "Task History",
   "description": "Record task changes and view them in task details in English or Russian. History is included in Super Productivity sync when enabled.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "manifestVersion": 1,
   "minSupVersion": "20.3.2",
   "author": "Zombiehamser",
@@ -10,9 +10,8 @@
   "i18n": { "languages": ["en", "ru"] },
   "iFrame": true,
   "icon": "icon.svg",
-  "jsonSchemaCfg": "config-schema.json",
   "isSkipMenuEntry": true,
   "dataSharing": [],
-  "permissions": ["registerTaskDetailBlock", "getTasks", "getSelectedTask", "persistDataSynced", "loadSyncedData", "listSyncedDataKeys", "getConfig"],
+  "permissions": ["registerTaskDetailBlock", "registerConfigHandler", "getTasks", "getSelectedTask", "persistDataSynced", "loadSyncedData", "listSyncedDataKeys", "getConfig"],
   "hooks": ["taskCreated", "taskUpdate", "taskDelete", "dataChanged", "persistedDataChanged", "action"]
 }

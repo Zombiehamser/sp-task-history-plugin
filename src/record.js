@@ -11,6 +11,10 @@ const TaskHistoryRecord = (() => {
     status: 'recordStatus', schedule: 'recordSchedule', deadline: 'recordDeadline',
     title: 'recordTitle', priority: 'recordPriority', notes: 'recordNotes',
   };
+  const recordingDefaults = {
+    recordStatus: true, recordSchedule: true, recordDeadline: true,
+    recordTitle: false, recordPriority: false, recordNotes: false,
+  };
   const none = { kind: 'none' };
   const when = (time, day) =>
     Number.isFinite(time) ? { kind: 'time', value: time }
@@ -50,11 +54,11 @@ const TaskHistoryRecord = (() => {
       return [{ field, before: value(field, previous?.[field]), after: value(field, current[field]) }];
     });
   const enabled = (field, config) =>
-    (config?.[options[field]] ?? ['status', 'schedule', 'deadline'].includes(field)) === true;
+    (config?.[options[field]] ?? recordingDefaults[options[field]]) === true;
   const prefix = (taskId) => 'history/' + encodeURIComponent(taskId) + '/';
   const key = (taskId, event) =>
     prefix(taskId) + String(event.occurredAt).padStart(13, '0') + '-' + event.id;
 
-  return { snapshot, changed, enabled, prefix, key };
+  return { snapshot, changed, enabled, prefix, key, recordingDefaults };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = TaskHistoryRecord;

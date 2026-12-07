@@ -112,7 +112,12 @@
   registerBlock();
   void readPreferences();
   PluginAPI.registerHook(hooks.PERSISTED_DATA_CHANGED, readPreferences);
-  PluginAPI.onUnload?.(() => { unloaded = true; });
+  const settings = createTaskHistorySettings(readPreferences);
+  PluginAPI.registerConfigHandler(settings.open);
+  PluginAPI.onUnload?.(() => {
+    unloaded = true;
+    settings.dispose();
+  });
   PluginAPI.registerHook(hooks.DATA_CHANGED, refresh);
   PluginAPI.registerHook(hooks.TASK_CREATED, ({ taskId, task }) => {
     snapshotGeneration++;

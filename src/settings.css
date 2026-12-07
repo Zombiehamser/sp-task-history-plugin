@@ -1,0 +1,47 @@
+dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(16px, 5vw, 24px);
+  border: 1px solid var(--divider-color, #8b939c);
+  border-radius: 12px;
+  background: var(--bg, Canvas);
+  color: var(--text-color, CanvasText);
+  font: inherit;
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 55%); }
+h2 { margin: 0 0 16px; font-size: 1.25rem; line-height: 1.35; }
+fieldset { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.select { display: grid; gap: 4px; margin: 4px 0 8px; }
+.check { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; cursor: pointer; }
+.check input { flex: 0 0 auto; margin: .2em 0; accent-color: var(--c-primary, #087bbd); }
+select, button { font: inherit; }
+select {
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 1px solid var(--text-color-muted, #707781);
+  border-radius: 6px;
+  background: var(--bg, Canvas);
+  color: inherit;
+}
+
+p { margin: 0 0 8px; }
+#notes-hint { margin-inline-start: 23px; color: var(--text-color-muted, #535a65); font-size: .85em; }
+.error { margin-block-start: 8px; }
+footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--text-color-muted, #707781);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] { border-color: #0870a6; background: #0870a6; color: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+:is(button, input, select):focus-visible { outline: 2px solid var(--c-primary, #087bbd); outline-offset: 3px; }

@@ -15,20 +15,20 @@ translations = {
 strings = {language: json.loads(content) for language, content in translations.items()}
 assert all(messages.keys() == strings["en"].keys() for messages in strings.values())
 inline_strings = "const TaskHistoryStrings = " + json.dumps(strings, ensure_ascii=False).replace("<", "\\u003c") + ";"
+settings_css = (root / "src/settings.css").read_text(encoding="utf-8")
 html = (root / "src/index.template.html").read_text(encoding="utf-8")
 html = html.replace("{{STRINGS_SCRIPT}}", inline_strings)
 for key, filename in [("FORMAT_SCRIPT", "format.js"), ("RECORD_SCRIPT", "record.js"), ("VIEW_SCRIPT", "view.js")]:
     html = html.replace("{{" + key + "}}", (root / "src" / filename).read_text(encoding="utf-8"))
 files = {
     "manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-    "plugin.js": inline_strings + "\n" + "\n".join(
+    "plugin.js": inline_strings + "\nconst TaskHistorySettingsCss = " + json.dumps(settings_css) + ";\n" + "\n".join(
         (root / "src" / filename).read_text(encoding="utf-8")
-        for filename in ("record.js", "plugin.js")
+        for filename in ("record.js", "settings.js", "plugin.js")
     ),
     "index.html": html,
     manifest["icon"]: (root / "src" / manifest["icon"]).read_text(encoding="utf-8"),
     "LICENSE": (root / "LICENSE").read_text(encoding="utf-8"),
-    "config-schema.json": (root / "src" / manifest["jsonSchemaCfg"]).read_text(encoding="utf-8"),
     **{f"i18n/{language}.json": content for language, content in translations.items()},
 }
 def write_archive(destination, contents):
