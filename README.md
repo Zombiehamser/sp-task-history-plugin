@@ -27,6 +27,8 @@ See how a task changed in [Super Productivity](https://super-productivity.com). 
 
 The plugin makes no direct requests to external services. Super Productivity includes recorded history in its sync and backups when configured. If you enable note history, previous and new note text can be included.
 
+Deleting a task keeps its recorded history, including any note text recorded while note tracking was enabled. These records remain in plugin storage and in configured sync and backups. Once the task is deleted, its history is no longer accessible in the task details.
+
 ## Build from source
 
 Requires Node.js 18+ and Python 3.

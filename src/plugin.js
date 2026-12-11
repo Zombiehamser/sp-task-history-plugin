@@ -134,6 +134,7 @@
     ['[Task Shared] setDeadline', { ...scheduleFields, deadlineDay: true }],
     ['[Task Shared] removeDeadline', { deadlineDay: true }],
     ['[Task Shared] planTasksForToday', scheduleFields],
+    ['[Task Shared] planDeadlineTasksForToday', scheduleFields],
     ['[Task Shared] removeTasksFromTodayTag', scheduleFields],
   ]);
   PluginAPI.registerHook(hooks.ACTION, ({ action }) => {

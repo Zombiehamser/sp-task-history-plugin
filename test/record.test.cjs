@@ -145,3 +145,18 @@ test('records dedicated app actions for deadlines and My Day', async () => {
     ['deadline', '2030-01-03', undefined],
   ]);
 });
+
+test('automatic deadline planning records one schedule event and honours the schedule setting', async () => {
+  for (const recordSchedule of [true, false]) {
+    const store = new Map();
+    const client = start(store, base, { recordSchedule });
+    await settle();
+    const action = { type: '[Task Shared] planDeadlineTasksForToday', taskIds: [base.id], today: '2030-01-03' };
+    client.native(action, { dueDay: action.today });
+    await settle();
+    client.native(action, { dueDay: action.today });
+    await settle();
+    assert.deepEqual(events(store).map(({ field, before, after }) => [field, before.value, after.value]),
+      recordSchedule ? [['schedule', base.dueDay, action.today]] : []);
+  }
+});

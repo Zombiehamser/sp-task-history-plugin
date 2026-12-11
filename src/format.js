@@ -9,11 +9,11 @@
     const messages = language === 'ru' ? strings.ru : strings.en;
     const locale = language === 'ru' ? 'ru-RU' : 'en-GB';
     const instantFormat = new Intl.DateTimeFormat(locale, {
-      timeZone: 'Europe/Moscow', year: 'numeric', month: 'short', day: '2-digit',
+      year: 'numeric', month: 'short', day: '2-digit',
       hour: '2-digit', minute: '2-digit', second: '2-digit',
     });
     const compactInstantFormat = new Intl.DateTimeFormat(locale, {
-      timeZone: 'Europe/Moscow', month: 'short', day: '2-digit',
+      month: 'short', day: '2-digit',
       hour: '2-digit', minute: '2-digit',
     });
     const dayFormat = new Intl.DateTimeFormat(locale, {

@@ -3,20 +3,26 @@ const assert = require('node:assert/strict');
 const { forLanguage } = require('../src/format.js');
 const format = forLanguage('en');
 
-test('calendar days keep their date in different client timezones', () => {
-  for (const timezone of ['America/Los_Angeles', 'Pacific/Kiritimati', 'Europe/Moscow']) {
-    const previous = process.env.TZ;
-    try {
-      process.env.TZ = timezone;
-      assert.equal(format.day('2026-11-01'), '01 Nov 2026');
-    } finally {
-      if (previous === undefined) delete process.env.TZ;
-      else process.env.TZ = previous;
+test('instants use the device timezone while calendar days stay fixed', () => {
+  const previous = process.env.TZ;
+  const instant = Date.parse('2026-10-30T22:15:00Z');
+  try {
+    for (const [zone, day, time] of [
+      ['America/Los_Angeles', '30 Oct', '15:15'],
+      ['Pacific/Kiritimati', '31 Oct', '12:15'],
+      ['Europe/Moscow', '31 Oct', '01:15'],
+    ]) {
+      process.env.TZ = zone;
+      const local = forLanguage('en');
+      assert.ok(local.instant(instant).includes(day + ' 2026'));
+      assert.ok(local.instant(instant).endsWith(time + ':00'));
+      assert.equal(local.compactInstant(instant), day + ' ' + time);
+      assert.equal(local.day('2026-11-01'), '01 Nov 2026');
     }
+  } finally {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
   }
-});
-test('instants are displayed in Moscow, including the next calendar day', () => {
-  assert.match(format.instant(Date.parse('2026-10-30T22:15:00Z')), /31 Oct 2026.*01:15:00/);
 });
 test('completion, reopening and refusal have distinct labels', () => {
   assert.equal(format.value({ kind: 'status', value: 'open' }), 'Open');

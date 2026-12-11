@@ -2,7 +2,7 @@
   "id": "task-history",
   "name": "Task History",
   "description": "Record task changes and view them in task details in English or Russian. History is included in Super Productivity sync when enabled.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "manifestVersion": 1,
   "minSupVersion": "20.3.2",
   "author": "Zombiehamser",
