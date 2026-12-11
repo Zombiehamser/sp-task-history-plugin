@@ -20,6 +20,9 @@
   let failed = false;
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const sessionId = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  // A host can start the plugin again in the same page while old hooks still exist.
+  const recorderKey = Symbol.for('task-history.activeRecorder');
+  globalThis[recorderKey] = sessionId;
   let sequence = 0;
   let preferencesRequest = 0;
   let unloaded = false;
@@ -83,6 +86,7 @@
   };
 
   const recordUpdate = ({ taskId, task, changes }) => {
+    if (unloaded || globalThis[recorderKey] !== sessionId) return;
     snapshotGeneration++;
     const occurredAt = Date.now();
     const previous = snapshots.get(taskId);
